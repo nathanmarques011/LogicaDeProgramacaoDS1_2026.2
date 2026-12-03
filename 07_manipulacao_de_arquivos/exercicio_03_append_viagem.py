@@ -7,4 +7,11 @@ Abra o arquivo `despesas_viagem.txt` no modo 'a' e anexe uma nova linha
 de despesa sem apagar o histórico anterior.
 """
 
-# TODO: Desenvolva o algoritmo abaixo:
+despesa = input("Informe a descrição e o valor da nova despesa: ")
+
+with open("despesas_viagem.txt", "a", encoding="utf-8") as arquivo:
+    arquivo.write(despesa + "\n")
+
+print("Despesa adicionada! Histórico atualizado:")
+with open("despesas_viagem.txt", "r", encoding="utf-8") as arquivo:
+    print(arquivo.read())
